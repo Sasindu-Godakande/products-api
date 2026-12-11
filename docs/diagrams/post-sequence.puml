@@ -1,0 +1,27 @@
+@startuml
+title POST /products
+
+actor Client
+participant "ProductController" as C
+participant "ProductService" as S
+participant "ProductRepository" as R
+
+Client -> C : POST /products {name, price, weightKg, dimensions}
+activate C
+C -> S : addProduct(product)
+activate S
+S -> R : save(product)
+activate R
+R --> S : savedProduct (id assigned)
+deactivate R
+S --> C : savedProduct
+deactivate S
+C --> Client : 201 Created {id, name, price, weightKg, dimensions}
+deactivate C
+
+note bottom
+  ProductRepository is implemented by InMemoryRepository.
+  The service only calls findById(id) first when the client sends an id
+  (to reject a duplicate with 409 Conflict).
+end note
+@enduml

@@ -1,5 +1,5 @@
 $kind: http-request
-description: Task 11/14. No id in the body - the service assigns it. Expect 200 and id 1.
+description: "Expect 201 Created and the saved Laptop with a new id (6, after the 5 seed products)."
 url: "{{base_url}}/products"
 method: POST
 headers:

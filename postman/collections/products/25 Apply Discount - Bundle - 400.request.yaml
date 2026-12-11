@@ -1,0 +1,8 @@
+$kind: http-request
+name: "25 Apply Discount - Bundle - 400"
+description: "Product 5 is the seed Printer Package bundle, which is not Discountable. Expect 400 Bad Request with message 'Product with id 5 cannot be discounted'."
+url: "{{base_url}}/products/5/discount?rate=0.10"
+method: PATCH
+queryParams:
+  rate: "0.10"
+order: 25000

@@ -1,0 +1,6 @@
+$kind: http-request
+name: "27 Apply Discount - Missing Rate - 400"
+description: "No rate query parameter. Expect 400 Bad Request with message 'Required query parameter 'rate' is missing'."
+url: "{{base_url}}/products/3/discount"
+method: PATCH
+order: 27000

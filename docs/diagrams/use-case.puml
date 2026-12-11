@@ -1,0 +1,25 @@
+@startuml
+title products-api - use cases (Tutorial 9 stretch task 27)
+left to right direction
+
+actor Customer
+actor Admin
+
+rectangle "Products API" {
+  usecase "Browse products" as UC1
+  usecase "View a product" as UC2
+  usecase "Search products by name" as UC3
+  usecase "View product summaries" as UC4
+  usecase "Add a product" as UC5
+  usecase "Delete a product" as UC6
+  usecase "Discount a product" as UC7
+}
+
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC4
+Admin --> UC5
+Admin --> UC6
+Admin --> UC7
+@enduml

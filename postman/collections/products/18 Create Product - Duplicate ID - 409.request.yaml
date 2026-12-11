@@ -1,0 +1,18 @@
+$kind: http-request
+name: "18 Create Product - Duplicate ID - 409"
+description: "Product 2 (the seed monitor) already exists. Expect 409 Conflict with message 'A product with id 2 already exists'."
+url: "{{base_url}}/products"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "id": 2,
+      "name": "Second Monitor",
+      "price": 199.99,
+      "weightKg": 4.8,
+      "dimensions": "55cm x 35cm x 15cm"
+    }
+order: 18000

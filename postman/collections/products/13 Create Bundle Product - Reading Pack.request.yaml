@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+description: "Tutorial 5 stretch task. Expect 201 Created. The items field makes Jackson build a BundleProduct."
 url: "{{base_url}}/products"
 method: POST
 body:

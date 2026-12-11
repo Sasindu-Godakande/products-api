@@ -1,0 +1,8 @@
+$kind: http-request
+name: "23 Apply Discount - Digital 25 Percent - 400"
+description: "Digital products accept 0 to 0.20 (Tutorial 8 rule). Expect 400 Bad Request with message 'Discount must be between 0 and 20%, but was 0.25'."
+url: "{{base_url}}/products/3/discount?rate=0.25"
+method: PATCH
+queryParams:
+  rate: "0.25"
+order: 23000

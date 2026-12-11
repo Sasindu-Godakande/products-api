@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+description: "Expect 201 Created. The downloadUrl and fileSizeMb fields make Jackson build a DigitalProduct."
 url: "{{base_url}}/products"
 method: POST
 body:

@@ -1,0 +1,6 @@
+$kind: http-request
+name: "14 Delete Product By ID 99 - 404"
+description: "Expect 404 Not Found with the error body. Nothing is deleted."
+url: "{{base_url}}/products/99"
+method: DELETE
+order: 14000

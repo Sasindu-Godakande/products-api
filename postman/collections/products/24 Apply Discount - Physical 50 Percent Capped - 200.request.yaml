@@ -1,0 +1,8 @@
+$kind: http-request
+name: "24 Apply Discount - Physical 50 Percent Capped - 200"
+description: "Product 2 is the seed 27-inch Monitor (physical). The discount is capped at 20%, so expect 200 OK with discountedPrice 199.992 (249.99 x 0.8)."
+url: "{{base_url}}/products/2/discount?rate=0.50"
+method: PATCH
+queryParams:
+  rate: "0.50"
+order: 24000

@@ -1,0 +1,17 @@
+$kind: http-request
+name: "15 Create Product - Negative Price - 400"
+description: "Product.setPrice rejects the value while Jackson reads the body. Expect 400 Bad Request with message 'Price cannot be negative: -10.0'. Nothing is saved."
+url: "{{base_url}}/products"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Broken Laptop",
+      "price": -10.00,
+      "weightKg": 2.5,
+      "dimensions": "35cm x 20cm x 2.5cm"
+    }
+order: 15000

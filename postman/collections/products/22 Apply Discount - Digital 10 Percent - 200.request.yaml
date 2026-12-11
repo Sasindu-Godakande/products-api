@@ -1,0 +1,8 @@
+$kind: http-request
+name: "22 Apply Discount - Digital 10 Percent - 200"
+description: "Product 3 is the seed Printer Software (digital). Expect 200 OK with discountedPrice 89.541 (99.49 x 0.9)."
+url: "{{base_url}}/products/3/discount?rate=0.10"
+method: PATCH
+queryParams:
+  rate: "0.10"
+order: 22000

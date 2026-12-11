@@ -1,4 +1,4 @@
-package uk.ac.westminster.products_api_week1;
+package uk.ac.westminster.products_api_week1.Model;
 
 public class Customer {
     private Long id;

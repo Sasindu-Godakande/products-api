@@ -1,0 +1,6 @@
+$kind: http-request
+name: "20 Search Products - Missing Name - 400"
+description: "No name query parameter. Expect 400 Bad Request with message 'Required query parameter 'name' is missing'."
+url: "{{base_url}}/products/search"
+method: GET
+order: 20000

@@ -1,0 +1,8 @@
+$kind: http-request
+name: "21 Search Products - Case Insensitive"
+description: "Lower-case search term. Expect 200 OK with Printer Software, Printer and Printer Package."
+url: "{{base_url}}/products/search?name=printer"
+method: GET
+queryParams:
+  name: "printer"
+order: 21000

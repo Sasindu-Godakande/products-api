@@ -1,0 +1,8 @@
+$kind: http-request
+name: "26 Apply Discount - Unknown ID - 404"
+description: "No product has id 99. Expect 404 Not Found with the error body."
+url: "{{base_url}}/products/99/discount?rate=0.10"
+method: PATCH
+queryParams:
+  rate: "0.10"
+order: 26000

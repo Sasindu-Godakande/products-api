@@ -1,0 +1,138 @@
+@startuml
+!pragma layout smetana
+title products-api - class diagram (Tutorial 9, T11)
+skinparam classAttributeIconSize 0
+
+package "controller" {
+  class ProductController <<RestController>> {
+    - productService : ProductService
+    + getAllProducts() : List<Product>
+    + getProductById(id : Long) : Product
+    + addProduct(product : Product) : Product
+    + deleteProduct(id : Long) : void
+    + search(name : String) : List<Product>
+    + getSummaries() : List<String>
+    + applyDiscount(id : Long, rate : double) : Product
+  }
+  class CustomerController <<RestController>> {
+    - customerService : CustomerService
+    + getById(id : Long) : Customer
+  }
+}
+
+package "service" {
+  class ProductService <<Service>> {
+    - productRepository : ProductRepository
+    + getAllProducts() : List<Product>
+    + getProductById(id : Long) : Product
+    + addProduct(product : Product) : Product
+    + deleteProduct(id : Long) : void
+    + findByName(name : String) : List<Product>
+    + getAllSummaries() : List<String>
+    + applyDiscount(id : Long, rate : double) : Product
+  }
+  class CustomerService <<Service>> {
+    + getCustomerById(id : Long) : Customer
+  }
+}
+
+package "Repository" {
+  interface ProductRepository <<interface>> {
+    + findAll() : List<Product>
+    + findById(id : Long) : Optional<Product>
+    + save(product : Product) : Product
+    + delete(id : Long) : void
+  }
+  class InMemoryRepository <<Repository>> {
+    - store : Map<Long, Product>
+    - nextId : Long
+  }
+}
+
+package "Model" {
+  abstract class Product {
+    - id : Long
+    - name : String
+    - price : double
+    + setPrice(price : double) : void
+    + {abstract} getSummary() : String
+  }
+  interface Discountable <<interface>> {
+    + applyDiscount(rate : double) : void
+    + getDiscountedPrice() : double
+  }
+  class DigitalProduct {
+    - downloadUrl : String
+    - fileSizeMb : double
+    - discountedPrice : Double
+    + getSummary() : String
+    + applyDiscount(rate : double) : void
+  }
+  class PhysicalProduct {
+    - weightKg : double
+    - dimensions : String
+    - discountedPrice : Double
+    + getSummary() : String
+    + applyDiscount(rate : double) : void
+  }
+  class BundleProduct {
+    - items : List<Product>
+    + getSummary() : String
+  }
+  class Customer {
+    - id : Long
+    - name : String
+    - email : String
+  }
+  class Address {
+    - street : String
+    - city : String
+    - postcode : String
+  }
+}
+
+package "exception" {
+  class GlobalExceptionHandler <<RestControllerAdvice>>
+  class ErrorResponse {
+    - message : String
+    - status : int
+    - timestamp : LocalDateTime
+  }
+  class ProductNotFoundException
+  class InvalidProductException
+  class DuplicateProductException
+  class RuntimeException
+}
+
+note "getters and setters omitted" as N1
+
+' inheritance: solid line, hollow triangle at the parent
+Product <|-- DigitalProduct
+Product <|-- PhysicalProduct
+Product <|-- BundleProduct
+RuntimeException <|-- ProductNotFoundException
+RuntimeException <|-- InvalidProductException
+RuntimeException <|-- DuplicateProductException
+
+' realisation: dashed line, hollow triangle at the interface
+Discountable <|.. DigitalProduct
+Discountable <|.. PhysicalProduct
+ProductRepository <|.. InMemoryRepository
+
+' association: a field of that type
+ProductController --> ProductService
+CustomerController --> CustomerService
+ProductService --> ProductRepository
+InMemoryRepository --> "0..*" Product : stores
+BundleProduct o--> "1..*" Product : items
+Customer *--> "1" Address
+
+' dependency: uses or throws, without a field
+ProductService ..> ProductNotFoundException : throws
+ProductService ..> InvalidProductException : throws
+ProductService ..> DuplicateProductException : throws
+GlobalExceptionHandler ..> ProductNotFoundException : handles
+GlobalExceptionHandler ..> InvalidProductException : handles
+GlobalExceptionHandler ..> DuplicateProductException : handles
+GlobalExceptionHandler ..> ErrorResponse : creates
+@enduml

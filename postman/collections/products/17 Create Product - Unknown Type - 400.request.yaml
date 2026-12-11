@@ -1,0 +1,15 @@
+$kind: http-request
+name: "17 Create Product - Unknown Type - 400"
+description: "Only name and price, so Jackson cannot tell which product type to build. Expect 400 Bad Request explaining which fields each type needs."
+url: "{{base_url}}/products"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Mystery Item",
+      "price": 5.00
+    }
+order: 17000

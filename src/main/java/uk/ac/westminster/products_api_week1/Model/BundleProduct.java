@@ -1,4 +1,4 @@
-package uk.ac.westminster.products_api_week1.dto;
+package uk.ac.westminster.products_api_week1.Model;
 
 import java.util.ArrayList;
 import java.util.List;

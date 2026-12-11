@@ -1,5 +1,5 @@
 $kind: http-request
-description: ""
+description: "Expect 200 OK and one summary per product. Each type writes its own summary (polymorphism)."
 url: "{{base_url}}/products/summaries"
 method: GET
 order: 11000

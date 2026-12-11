@@ -1,0 +1,17 @@
+$kind: http-request
+name: "16 Create Product - Blank Name - 400"
+description: "ProductService rejects a blank name. Expect 400 Bad Request with message 'Product name must not be blank'."
+url: "{{base_url}}/products"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "   ",
+      "price": 19.99,
+      "weightKg": 0.5,
+      "dimensions": "10cm x 10cm x 2cm"
+    }
+order: 16000

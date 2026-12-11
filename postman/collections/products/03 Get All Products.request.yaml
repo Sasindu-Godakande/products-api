@@ -1,6 +1,6 @@
 $kind: http-request
 name: "03 Get All Products"
-description: "Task 14. Expect 200 and an array with both products."
+description: "Expect 200 OK and an array with the seed products plus the ones you created."
 url: "{{base_url}}/products"
 method: GET
 order: 3000

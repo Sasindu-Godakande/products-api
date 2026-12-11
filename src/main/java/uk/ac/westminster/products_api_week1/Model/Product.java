@@ -1,4 +1,4 @@
-package uk.ac.westminster.products_api_week1.dto;
+package uk.ac.westminster.products_api_week1.Model;
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
@@ -49,6 +49,9 @@ public abstract class Product {
     }
 
     public void setPrice(double price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Price cannot be negative: " + price);
+        }
         this.price = price;
     }
 

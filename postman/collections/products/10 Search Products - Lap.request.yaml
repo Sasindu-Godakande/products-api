@@ -1,5 +1,5 @@
 $kind: http-request
-description: Task 18. Partial match - expect only products whose name contains 'Lap'.
+description: "Partial match, ignoring case. Expect 200 OK and only products whose name contains 'lap'."
 url: "{{base_url}}/products/search?name=Lap"
 method: GET
 queryParams:
